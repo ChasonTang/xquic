@@ -1036,7 +1036,7 @@ xqc_ssl_cert_verify_cb(int ok, X509_STORE_CTX *store_ctx)
 
     int err_code = X509_STORE_CTX_get_error(store_ctx);
     if (err_code != X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT_LOCALLY
-        && err_code != X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT_LOCALLY
+        && err_code != X509_V_ERR_UNABLE_TO_VERIFY_LEAF_SIGNATURE
         && !((tls->cert_verify_flag & XQC_TLS_CERT_FLAG_ALLOW_SELF_SIGNED) != 0
              && XQC_TLS_SELF_SIGNED_CERT(err_code)))
     {
